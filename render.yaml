@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: curalis-ai
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd backend/api && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CURALIS_COMPANY_NAME
+        value: Curalis AI
+      - key: CURALIS_PRO_PRICE_INR
+        value: "299"
+      - key: CURALIS_SEMANTIC_MODEL_ID
+        value: google-bert/bert-base-multilingual-cased
+      - key: CURALIS_ENABLE_REMOTE_DATASETS
+        value: "false"
+      - key: PYTHON_VERSION
+        value: "3.11.0"

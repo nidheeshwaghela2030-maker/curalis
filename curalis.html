@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curalis — Health Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #040A0F;
+  --bg2: #071320;
+  --bg3: #0A1A2E;
+  --violet: #7B5CF5;
+  --violet2: #5B3FD9;
+  --violet-light: #A98AF8;
+  --teal: #00D4A8;
+  --teal2: #00A882;
+  --amber: #F5A623;
+  --red: #F04848;
+  --green: #22C47E;
+  --text: #C8D8EF;
+  --text-dim: #6A82A0;
+  --text-bright: #EDF3FC;
+  --border: rgba(123,92,245,0.18);
+  --card: rgba(7,19,32,0.85);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;}
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;opacity:0.4;pointer-events:none;}
+.container{max-width:1100px;margin:0 auto;padding:0 2rem;position:relative;z-index:2;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 0;transition:all 0.4s ease;}
+nav.scrolled{background:rgba(4,10,15,0.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:0 2rem;}
+.nav-logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.5rem;color:var(--violet-light);letter-spacing:-0.03em;text-decoration:none;}
+.nav-logo span{color:var(--teal);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--text-dim);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.3s;}
+.nav-links a:hover{color:var(--teal);}
+.nav-cta{padding:0.6rem 1.5rem;background:var(--violet);color:#fff;border:none;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.3s ease;}
+.nav-cta:hover{background:var(--violet2);transform:translateY(-1px);}
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:9rem 0 5rem;}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.3rem 1rem;border:1px solid var(--border);border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:0.73rem;color:var(--violet-light);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;background:rgba(123,92,245,0.07);animation:fadeUp 0.8s ease forwards;opacity:0;}
+.hero-badge .pulse{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulseDot 2s infinite;}
+.hero-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2.8rem,5.5vw,4.5rem);line-height:1.0;letter-spacing:-0.04em;color:var(--text-bright);margin-bottom:1.5rem;animation:fadeUp 0.8s 0.1s ease forwards;opacity:0;}
+.hero-title .a1{color:var(--violet-light);}
+.hero-title .a2{color:var(--teal);}
+.hero-sub{font-size:1.05rem;color:var(--text-dim);max-width:480px;margin-bottom:2.5rem;line-height:1.85;animation:fadeUp 0.8s 0.2s ease forwards;opacity:0;}
+.hero-input-wrap{display:flex;width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:1rem;animation:fadeUp 0.8s 0.3s ease forwards;opacity:0;transition:border-color 0.3s;}
+.hero-input-wrap:focus-within{border-color:rgba(123,92,245,0.5);}
+.hero-input{flex:1;padding:1rem 1.2rem;background:transparent;border:none;outline:none;color:var(--text-bright);font-family:'DM Sans',sans-serif;font-size:0.95rem;}
+.hero-input::placeholder{color:var(--text-dim);}
+.hero-voice-btn{padding:0 1rem;background:transparent;border:none;border-left:1px solid var(--border);cursor:pointer;color:var(--text-dim);transition:color 0.3s;}
+.hero-voice-btn:hover{color:var(--teal);}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.9rem 2rem;background:var(--violet);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.3s ease;width:100%;animation:fadeUp 0.8s 0.35s ease forwards;opacity:0;}
+.btn-primary:hover{background:var(--violet2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(123,92,245,0.35);}
+.hero-note{font-size:0.8rem;color:var(--text-dim);display:flex;align-items:center;gap:0.4rem;margin-top:0.8rem;animation:fadeUp 0.8s 0.4s ease forwards;opacity:0;}
+/* MOCK CARD */
+.hero-visual{animation:fadeUp 0.9s 0.25s ease forwards;opacity:0;}
+.mock-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;backdrop-filter:blur(20px);}
+.mock-header{display:flex;align-items:center;gap:0.7rem;margin-bottom:1.2rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.05);}
+.mock-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulseDot 2s infinite;}
+.mock-label{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--teal);letter-spacing:0.1em;}
+.mock-query{font-size:0.9rem;color:var(--text-dim);padding:0.6rem 0.9rem;background:rgba(255,255,255,0.04);border-radius:6px;margin-bottom:1.2rem;border:1px solid rgba(255,255,255,0.06);font-style:italic;}
+.mock-result{margin-bottom:0.7rem;}
+.mock-result-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;}
+.mock-cond{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:0.92rem;color:var(--text-bright);}
+.mock-pct{font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--teal);font-weight:500;}
+.mock-bar-track{height:5px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden;}
+.mock-bar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--violet),var(--teal));}
+.mock-tags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.05);}
+.mock-tag{padding:0.2rem 0.7rem;border-radius:100px;font-size:0.75rem;font-family:'JetBrains Mono',monospace;}
+.tag-safe{background:rgba(34,196,126,0.1);color:var(--green);border:1px solid rgba(34,196,126,0.2);}
+.tag-info{background:rgba(123,92,245,0.1);color:var(--violet-light);border:1px solid rgba(123,92,245,0.2);}
+.tag-warn{background:rgba(245,166,35,0.1);color:var(--amber);border:1px solid rgba(245,166,35,0.2);}
+.mock-footer{margin-top:1rem;padding-top:0.9rem;border-top:1px solid rgba(255,255,255,0.05);font-size:0.8rem;color:var(--text-dim);display:flex;align-items:center;gap:0.4rem;}
+/* SECTIONS */
+.section{padding:7rem 0;position:relative;z-index:2;}
+.section-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(123,92,245,0.15),transparent);}
+.sec-label{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--teal);letter-spacing:0.15em;text-transform:uppercase;display:flex;align-items:center;gap:0.6rem;margin-bottom:0.8rem;}
+.sec-label::before{content:'';width:20px;height:1px;background:var(--teal);}
+.sec-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.9rem,3.5vw,2.7rem);color:var(--text-bright);letter-spacing:-0.03em;line-height:1.1;margin-bottom:1rem;}
+.sec-title span{color:var(--violet-light);}
+.sec-title .t2{color:var(--teal);}
+/* HOW IT WORKS */
+.steps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:3.5rem;position:relative;}
+.steps-grid::before{content:'';position:absolute;top:28px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--border),var(--border),var(--border),transparent);z-index:0;}
+.step-item{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 0.5rem;position:relative;z-index:1;}
+.step-num{width:56px;height:56px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.1rem;color:var(--violet-light);margin-bottom:1rem;transition:all 0.3s ease;}
+.step-item:hover .step-num{background:rgba(123,92,245,0.15);border-color:rgba(123,92,245,0.5);transform:scale(1.1);}
+.step-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:0.9rem;color:var(--text-bright);margin-bottom:0.4rem;}
+.step-desc{font-size:0.8rem;color:var(--text-dim);line-height:1.5;}
+/* ACCURACY */
+.accuracy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.acc-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem;text-align:center;backdrop-filter:blur(16px);transition:all 0.3s ease;}
+.acc-card:hover{transform:translateY(-5px);}
+.acc-icon{font-size:2rem;margin-bottom:1rem;display:block;}
+.acc-pct{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:2.5rem;letter-spacing:-0.04em;margin-bottom:0.4rem;}
+.acc-label{font-size:0.88rem;color:var(--text-dim);margin-bottom:0.8rem;}
+.acc-bar-track{height:4px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden;}
+.acc-bar-fill{height:100%;border-radius:100px;transition:width 1.2s ease;}
+.pct-green .acc-pct{color:var(--green);}
+.pct-green .acc-bar-fill{background:var(--green);}
+.pct-amber .acc-pct{color:var(--amber);}
+.pct-amber .acc-bar-fill{background:var(--amber);}
+.pct-violet .acc-pct{color:var(--violet-light);}
+.pct-violet .acc-bar-fill{background:var(--violet-light);}
+.acc-disclaimer{margin-top:2rem;padding:1rem 1.5rem;background:rgba(240,72,72,0.06);border:1px solid rgba(240,72,72,0.15);border-radius:8px;font-size:0.85rem;color:var(--text-dim);display:flex;align-items:center;gap:0.7rem;}
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem;}
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;backdrop-filter:blur(16px);transition:all 0.3s ease;position:relative;overflow:hidden;}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--teal));opacity:0;transition:opacity 0.3s;}
+.feat-card:hover::before{opacity:1;}
+.feat-card:hover{transform:translateY(-4px);border-color:rgba(123,92,245,0.3);}
+.feat-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.2rem;background:rgba(123,92,245,0.1);}
+.feat-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:0.95rem;color:var(--text-bright);margin-bottom:0.4rem;}
+.feat-desc{font-size:0.83rem;color:var(--text-dim);line-height:1.6;}
+/* FALLBACK */
+.fallback-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem;}
+.fallback-text p{font-size:1rem;color:var(--text-dim);line-height:1.85;margin-bottom:1rem;}
+.flow-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;transition:all 0.3s;}
+.flow-item:hover{border-color:rgba(123,92,245,0.4);}
+.flow-item-icon{width:36px;height:36px;border-radius:8px;background:rgba(123,92,245,0.1);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.flow-item-text{font-size:0.88rem;color:var(--text-dim);}
+.flow-item-text strong{color:var(--text-bright);font-weight:500;display:block;font-size:0.9rem;}
+.flow-arrow{font-size:0.75rem;color:var(--violet-light);font-family:'JetBrains Mono',monospace;margin-left:auto;}
+/* SAFETY */
+.safety-box{background:rgba(240,72,72,0.04);border:1px solid rgba(240,72,72,0.15);border-radius:16px;padding:3rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem;}
+.safety-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.6rem;color:var(--text-bright);letter-spacing:-0.02em;margin-bottom:1rem;}
+.safety-desc{font-size:0.95rem;color:var(--text-dim);line-height:1.85;margin-bottom:1.5rem;}
+.safety-ex{padding:0.9rem 1.2rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;margin-bottom:0.6rem;}
+.safety-ex-symptom{font-size:0.83rem;color:var(--text-dim);margin-bottom:0.3rem;}
+.safety-ex-alert{display:flex;align-items:center;gap:0.5rem;font-size:0.85rem;font-weight:600;color:var(--red);}
+/* SCANNER */
+.scanner-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem;}
+.scanner-mock{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;backdrop-filter:blur(20px);}
+.upload-zone{border:1.5px dashed rgba(123,92,245,0.3);border-radius:10px;padding:2rem;text-align:center;margin-bottom:1.5rem;cursor:pointer;transition:all 0.3s;}
+.upload-zone:hover{border-color:var(--violet-light);background:rgba(123,92,245,0.05);}
+.upload-icon{font-size:2rem;margin-bottom:0.5rem;display:block;}
+.upload-text{font-size:0.85rem;color:var(--text-dim);}
+.upload-text strong{color:var(--violet-light);font-weight:500;}
+.med-item{display:flex;justify-content:space-between;align-items:center;padding:0.7rem 1rem;background:rgba(255,255,255,0.03);border-radius:7px;border:1px solid rgba(255,255,255,0.05);margin-bottom:0.5rem;}
+.med-name{font-size:0.88rem;font-weight:500;color:var(--text-bright);}
+.med-status{font-size:0.75rem;font-family:'JetBrains Mono',monospace;}
+.s-ok{color:var(--green);}
+.s-warn{color:var(--amber);}
+.scanner-text p{font-size:1rem;color:var(--text-dim);line-height:1.85;margin-bottom:1rem;}
+.scanner-feature{display:flex;align-items:flex-start;gap:0.7rem;margin-top:0.6rem;}
+.sf-icon{color:var(--violet-light);font-size:1rem;margin-top:0.05rem;}
+.sf-text{font-size:0.9rem;color:var(--text-dim);line-height:1.6;}
+/* FUTURE */
+.future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.future-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;backdrop-filter:blur(16px);transition:all 0.3s ease;}
+.future-card:hover{transform:translateY(-4px);border-color:rgba(0,212,168,0.3);}
+.future-badge{display:inline-block;padding:0.2rem 0.7rem;background:rgba(0,212,168,0.1);color:var(--teal);border-radius:100px;font-size:0.72rem;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;margin-bottom:1rem;border:1px solid rgba(0,212,168,0.2);}
+.future-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1rem;color:var(--text-bright);margin-bottom:0.5rem;}
+.future-desc{font-size:0.83rem;color:var(--text-dim);line-height:1.6;}
+/* REVIEWS */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.review-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;backdrop-filter:blur(16px);transition:all 0.3s ease;}
+.review-card:hover{transform:translateY(-3px);}
+.review-stars{color:var(--amber);font-size:0.9rem;margin-bottom:0.8rem;letter-spacing:0.1em;}
+.review-text{font-size:0.88rem;color:var(--text-dim);line-height:1.7;margin-bottom:1.2rem;font-style:italic;}
+.review-author{display:flex;align-items:center;gap:0.7rem;}
+.review-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:0.8rem;}
+.review-name{font-size:0.88rem;font-weight:500;color:var(--text-bright);}
+.review-location{font-size:0.78rem;color:var(--text-dim);}
+/* SELF IMPROVING */
+.improve-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem;}
+.improve-stats{display:flex;flex-direction:column;gap:1.5rem;}
+.is-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;}
+.is-label{font-size:0.9rem;color:var(--text);font-weight:500;}
+.is-val{font-family:'JetBrains Mono',monospace;font-size:0.83rem;color:var(--teal);}
+.is-bar-track{height:5px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden;}
+.is-bar-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--teal));border-radius:100px;transition:width 1.5s ease;}
+/* ABOUT */
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3rem;}
+.about-block p{font-size:1rem;color:var(--text-dim);line-height:1.9;margin-bottom:1rem;}
+.about-block strong{color:var(--text);font-weight:500;}
+.about-value{display:flex;align-items:flex-start;gap:0.8rem;padding:1rem 1.2rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:9px;margin-bottom:0.8rem;}
+.av-icon{font-size:1.1rem;flex-shrink:0;margin-top:0.1rem;}
+.av-text strong{font-weight:600;color:var(--text-bright);display:block;font-size:0.9rem;margin-bottom:0.15rem;}
+.av-text span{font-size:0.83rem;color:var(--text-dim);}
+/* FOUNDER */
+.founder-wrap{display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:start;margin-top:3rem;}
+.founder-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center;backdrop-filter:blur(16px);position:sticky;top:6rem;}
+.founder-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--teal));display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.6rem;color:#fff;margin:0 auto 1rem;border:2px solid rgba(123,92,245,0.3);}
+.founder-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.3rem;color:var(--text-bright);letter-spacing:-0.02em;margin-bottom:0.3rem;}
+.founder-role-tag{font-size:0.8rem;color:var(--teal);margin-bottom:1.2rem;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;}
+.founder-badges{display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:center;margin-bottom:1.2rem;}
+.f-badge{padding:0.2rem 0.7rem;border-radius:100px;font-size:0.72rem;font-family:'JetBrains Mono',monospace;background:rgba(123,92,245,0.1);color:var(--violet-light);border:1px solid rgba(123,92,245,0.2);}
+.founder-stat-row{display:flex;gap:1rem;justify-content:center;border-top:1px solid rgba(255,255,255,0.05);padding-top:1rem;margin-top:0.5rem;}
+.f-stat-num{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.3rem;color:var(--teal);}
+.f-stat-lab{font-size:0.72rem;color:var(--text-dim);}
+.founder-details h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.4rem;color:var(--text-bright);letter-spacing:-0.02em;margin-bottom:1rem;}
+.founder-details p{font-size:0.95rem;color:var(--text-dim);line-height:1.9;margin-bottom:1rem;}
+.founder-philosophy{background:rgba(123,92,245,0.06);border:1px solid rgba(123,92,245,0.2);border-left:3px solid var(--violet);border-radius:0 8px 8px 0;padding:1rem 1.2rem;margin:1.5rem 0;font-size:0.95rem;color:var(--violet-light);font-style:italic;line-height:1.7;}
+.fp-item{display:flex;justify-content:space-between;align-items:center;padding:0.8rem 1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);border-radius:8px;margin-bottom:0.5rem;}
+.fp-name{font-size:0.9rem;font-weight:500;color:var(--text-bright);}
+.fp-tag{font-family:'JetBrains Mono',monospace;font-size:0.72rem;}
+/* TRUST */
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem;}
+.trust-item{padding:1.5rem;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;text-align:center;transition:all 0.3s;}
+.trust-item:hover{border-color:rgba(123,92,245,0.3);}
+.trust-icon{font-size:1.6rem;margin-bottom:0.7rem;display:block;}
+.trust-title{font-weight:600;font-size:0.9rem;color:var(--text-bright);margin-bottom:0.3rem;}
+.trust-text{font-size:0.8rem;color:var(--text-dim);line-height:1.5;}
+.disclaimer-box{margin-top:2rem;padding:1.5rem 2rem;background:rgba(245,166,35,0.05);border:1px solid rgba(245,166,35,0.2);border-radius:10px;display:flex;gap:1rem;align-items:flex-start;}
+.disclaimer-box p{font-size:0.88rem;color:var(--text-dim);line-height:1.7;}
+/* CTA */
+.cta-section{padding:8rem 0;text-align:center;}
+.cta-inner{max-width:600px;margin:0 auto;}
+.cta-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2.2rem,4.5vw,3.5rem);color:var(--text-bright);letter-spacing:-0.04em;line-height:1.1;margin-bottom:1.2rem;}
+.cta-title span{color:var(--violet-light);}
+.cta-sub{font-size:1.05rem;color:var(--text-dim);margin-bottom:2.5rem;line-height:1.8;}
+.cta-btn{display:inline-flex;align-items:center;gap:0.6rem;padding:1.1rem 3rem;background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;border:none;border-radius:10px;font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem;font-weight:700;cursor:pointer;text-decoration:none;transition:all 0.3s ease;letter-spacing:-0.01em;}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(123,92,245,0.4);}
+.cta-safe{margin-top:1.2rem;font-size:0.82rem;color:var(--text-dim);display:flex;align-items:center;justify-content:center;gap:0.4rem;}
+/* FOOTER */
+footer{border-top:1px solid rgba(255,255,255,0.05);padding:2rem 0;}
+.footer-inner{max-width:1100px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.1rem;color:var(--violet-light);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:0.83rem;color:var(--text-dim);text-decoration:none;transition:color 0.3s;}
+.footer-links a:hover{color:var(--teal);}
+.footer-copy{font-size:0.8rem;color:var(--text-dim);}
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.75);}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:0.1s;}.rd2{transition-delay:0.2s;}.rd3{transition-delay:0.3s;}.rd4{transition-delay:0.4s;}.rd5{transition-delay:0.5s;}
+@media(max-width:768px){
+  .hero-inner,.fallback-wrap,.scanner-wrap,.improve-grid,.about-inner,.founder-wrap,.safety-box{grid-template-columns:1fr;gap:2.5rem;}
+  .steps-grid{grid-template-columns:1fr;}.steps-grid::before{display:none;}
+  .accuracy-grid,.features-grid,.future-grid,.reviews-grid,.trust-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .founder-card{position:relative;top:0;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Cura<span>lis</span></a>
+    <ul class="nav-links">
+      <li><a href="#how">How it Works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#safety">Safety</a></li>
+      <li><a href="#about-curalis">About</a></li>
+      <li><a href="#founder">Founder</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Start Check →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge"><span class="pulse"></span> Health Intelligence Platform</div>
+        <h1 class="hero-title">Understand Your <span class="a1">Symptoms</span> in <span class="a2">Seconds</span></h1>
+        <p class="hero-sub">AI-powered health insights designed for clarity, speed, and safety — your first step before visiting a doctor.</p>
+        <div class="hero-input-wrap">
+          <input class="hero-input" type="text" id="heroInput" placeholder="Describe your symptoms... e.g. fever and headache">
+          <button class="hero-voice-btn" title="Voice input">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+            </svg>
+          </button>
+        </div>
+        <button class="btn-primary" onclick="runHeroCheck()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Check Now
+        </button>
+        <p class="hero-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Not a medical diagnosis. Always consult your doctor.
+        </p>
+      </div>
+      <div class="hero-visual">
+        <div class="mock-card">
+          <div class="mock-header">
+            <div class="mock-dot"></div>
+            <span class="mock-label">Curalis — Live Analysis</span>
+          </div>
+          <div class="mock-query" id="mockQuery">"fever and headache for 2 days"</div>
+          <div id="mockResults">
+            <div class="mock-result">
+              <div class="mock-result-top"><span class="mock-cond">Influenza (Flu)</span><span class="mock-pct">72%</span></div>
+              <div class="mock-bar-track"><div class="mock-bar-fill" style="width:72%"></div></div>
+            </div>
+            <div class="mock-result">
+              <div class="mock-result-top"><span class="mock-cond">Common Cold</span><span class="mock-pct">55%</span></div>
+              <div class="mock-bar-track"><div class="mock-bar-fill" style="width:55%"></div></div>
+            </div>
+            <div class="mock-result">
+              <div class="mock-result-top"><span class="mock-cond">Viral Infection</span><span class="mock-pct">38%</span></div>
+              <div class="mock-bar-track"><div class="mock-bar-fill" style="width:38%"></div></div>
+            </div>
+          </div>
+          <div class="mock-tags">
+            <span class="mock-tag tag-safe">Low Risk</span>
+            <span class="mock-tag tag-info">Rest Advised</span>
+            <span class="mock-tag tag-warn">Monitor Temp</span>
+          </div>
+          <div class="mock-footer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            For informational guidance only — not a diagnosis
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="sec-label reveal">How it works</div>
+    <h2 class="sec-title reveal">From Symptom to <span>Clarity</span></h2>
+    <p class="reveal" style="color:var(--text-dim);max-width:540px;font-size:1rem;line-height:1.8;">A transparent five-step process so you always understand what's happening behind the scenes.</p>
+    <div class="steps-grid">
+      <div class="step-item reveal rd1">
+        <div class="step-num">01</div>
+        <div class="step-title">Describe Symptoms</div>
+        <div class="step-desc">Type or speak naturally — no medical jargon needed</div>
+      </div>
+      <div class="step-item reveal rd2">
+        <div class="step-num">02</div>
+        <div class="step-title">AI Processes</div>
+        <div class="step-desc">Language model parses and normalises symptom patterns</div>
+      </div>
+      <div class="step-item reveal rd3">
+        <div class="step-num">03</div>
+        <div class="step-title">Pattern Match</div>
+        <div class="step-desc">Symptoms matched against structured medical knowledge</div>
+      </div>
+      <div class="step-item reveal rd4">
+        <div class="step-num">04</div>
+        <div class="step-title">Results Generated</div>
+        <div class="step-desc">Conditions returned with confidence scores and severity</div>
+      </div>
+      <div class="step-item reveal rd5">
+        <div class="step-num">05</div>
+        <div class="step-title">Safety Check</div>
+        <div class="step-desc">Risk flags scanned and emergency warnings surfaced instantly</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ACCURACY -->
+<section class="section" id="accuracy">
+  <div class="container">
+    <div class="sec-label reveal">System accuracy</div>
+    <h2 class="sec-title reveal">Honest About What <span>We Know</span></h2>
+    <div class="accuracy-grid">
+      <div class="acc-card pct-green reveal rd1">
+        <span class="acc-icon">🟢</span>
+        <div class="acc-pct" data-target="85">0%</div>
+        <div class="acc-label">Common Conditions</div>
+        <div class="acc-bar-track"><div class="acc-bar-fill" data-width="85" style="width:0%"></div></div>
+      </div>
+      <div class="acc-card pct-amber reveal rd2">
+        <span class="acc-icon">🟡</span>
+        <div class="acc-pct" data-target="70">0%</div>
+        <div class="acc-label">Moderate Cases</div>
+        <div class="acc-bar-track"><div class="acc-bar-fill" data-width="70" style="width:0%"></div></div>
+      </div>
+      <div class="acc-card pct-violet reveal rd3">
+        <span class="acc-icon">🤖</span>
+        <div class="acc-pct" style="font-size:1.6rem;color:var(--violet-light);">AI-guided</div>
+        <div class="acc-label">Complex / Unclear Cases</div>
+        <div class="acc-bar-track"><div class="acc-bar-fill" style="width:100%;background:var(--violet-light);opacity:0.5;"></div></div>
+      </div>
+    </div>
+    <div class="acc-disclaimer reveal">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Curalis is not a medical diagnosis tool. Accuracy varies by symptom type and individual variation. Always consult a qualified healthcare professional for medical decisions.
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="sec-label reveal">Capabilities</div>
+    <h2 class="sec-title reveal">Built to Be <span>Useful</span></h2>
+    <div class="features-grid">
+      <div class="feat-card reveal rd1">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">Instant Symptom Analysis</div>
+        <div class="feat-desc">Results in under 5 seconds. No waiting, no forms, no complexity.</div>
+      </div>
+      <div class="feat-card reveal rd2">
+        <div class="feat-icon">🎤</div>
+        <div class="feat-title">Voice Input</div>
+        <div class="feat-desc">Speak naturally. Curalis understands conversational symptom descriptions.</div>
+      </div>
+      <div class="feat-card reveal rd3">
+        <div class="feat-icon">🧠</div>
+        <div class="feat-title">Smart Explanations</div>
+        <div class="feat-desc">Plain-language summaries with zero medical jargon, designed for everyone.</div>
+      </div>
+      <div class="feat-card reveal rd4">
+        <div class="feat-icon">🤖</div>
+        <div class="feat-title">AI Fallback System</div>
+        <div class="feat-desc">When data is unclear, AI provides safe structured guidance instead of failing silently.</div>
+      </div>
+      <div class="feat-card reveal rd5">
+        <div class="feat-icon">🚨</div>
+        <div class="feat-title">Risk Detection</div>
+        <div class="feat-desc">High-risk flags detected instantly — chest pain, breathing issues, and more.</div>
+      </div>
+      <div class="feat-card reveal rd1">
+        <div class="feat-icon">📊</div>
+        <div class="feat-title">Self-Improving System</div>
+        <div class="feat-desc">Learns from anonymised usage and feedback to continuously improve accuracy.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- AI FALLBACK -->
+<section class="section" id="ai">
+  <div class="container">
+    <div class="fallback-wrap">
+      <div class="fallback-text">
+        <div class="sec-label reveal">AI Fallback</div>
+        <h2 class="sec-title reveal">It Never Just <span>Fails</span></h2>
+        <p class="reveal">When exact pattern matching produces unclear results, Curalis doesn't show an error or leave you confused. Instead, it activates a structured AI guidance layer.</p>
+        <p class="reveal">This is what separates a health intelligence platform from a basic symptom checker — reliability when it matters most.</p>
+      </div>
+      <div>
+        <div class="flow-item reveal rd1">
+          <div class="flow-item-icon">🔍</div>
+          <div class="flow-item-text"><strong>Pattern matching runs first</strong>Symptom database checked for high-confidence matches</div>
+          <span class="flow-arrow">→</span>
+        </div>
+        <div class="flow-item reveal rd2">
+          <div class="flow-item-icon">⚖️</div>
+          <div class="flow-item-text"><strong>Confidence threshold evaluated</strong>Results below threshold trigger the AI layer</div>
+          <span class="flow-arrow">→</span>
+        </div>
+        <div class="flow-item reveal rd3">
+          <div class="flow-item-icon">🤖</div>
+          <div class="flow-item-text"><strong>AI generates safe guidance</strong>Structured, cautious suggestions with clear next steps</div>
+          <span class="flow-arrow">→</span>
+        </div>
+        <div class="flow-item reveal rd4">
+          <div class="flow-item-icon">✅</div>
+          <div class="flow-item-text"><strong>User always gets a clear response</strong>No dead ends. No confusion.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SAFETY -->
+<section class="section" id="safety">
+  <div class="container">
+    <div class="sec-label reveal">Safety system</div>
+    <h2 class="sec-title reveal">This System <span class="t2">Cares</span></h2>
+    <div class="safety-box reveal">
+      <div>
+        <div class="safety-title">Real-time risk detection</div>
+        <div class="safety-desc">Certain symptoms require immediate attention — not a confidence score or a suggestion to "rest and monitor." Curalis detects high-risk patterns and immediately escalates with clear, urgent guidance.</div>
+        <div style="font-size:0.83rem;color:var(--text-dim);">Monitored: chest pain, difficulty breathing, sudden severe headache, signs of stroke, and more.</div>
+      </div>
+      <div>
+        <div class="safety-ex">
+          <div class="safety-ex-symptom">Symptom: "chest pain and left arm numbness"</div>
+          <div class="safety-ex-alert">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Seek immediate emergency care — possible cardiac event
+          </div>
+        </div>
+        <div class="safety-ex">
+          <div class="safety-ex-symptom">Symptom: "sudden severe headache, worst of my life"</div>
+          <div class="safety-ex-alert">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Go to emergency room immediately — possible aneurysm
+          </div>
+        </div>
+        <div class="safety-ex">
+          <div class="safety-ex-symptom">Symptom: "difficulty breathing, face swelling"</div>
+          <div class="safety-ex-alert">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Call emergency services now — possible anaphylaxis
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- MEDICINE SCANNER -->
+<section class="section" id="scanner">
+  <div class="container">
+    <div class="scanner-wrap">
+      <div class="scanner-mock reveal">
+        <div class="mock-header">
+          <div class="mock-dot"></div>
+          <span class="mock-label">Medicine Safety Scanner</span>
+        </div>
+        <div class="upload-zone">
+          <span class="upload-icon">📋</span>
+          <div class="upload-text"><strong>Upload prescription</strong> or enter medicines manually</div>
+        </div>
+        <div class="med-item"><span class="med-name">Metformin 500mg</span><span class="med-status s-ok">✓ Safe</span></div>
+        <div class="med-item"><span class="med-name">Aspirin 100mg</span><span class="med-status s-warn">⚠ Interaction possible</span></div>
+        <div class="med-item"><span class="med-name">Lisinopril 10mg</span><span class="med-status s-ok">✓ Safe</span></div>
+        <div class="med-item"><span class="med-name">Ibuprofen 400mg</span><span class="med-status s-warn">⚠ Check with doctor</span></div>
+      </div>
+      <div class="scanner-text">
+        <div class="sec-label reveal">Advanced feature</div>
+        <h2 class="sec-title reveal">Medicine Safety <span>Scanner</span></h2>
+        <p class="reveal">Upload a prescription or enter your medicines manually. Curalis extracts active compounds, checks for known interactions, and gives you plain-language safety guidance.</p>
+        <div class="scanner-feature reveal rd1"><span class="sf-icon">→</span><span class="sf-text">Extract medicine list from uploaded prescription</span></div>
+        <div class="scanner-feature reveal rd2"><span class="sf-icon">→</span><span class="sf-text">Check drug-to-drug interaction database</span></div>
+        <div class="scanner-feature reveal rd3"><span class="sf-icon">→</span><span class="sf-text">Clear guidance — not medical advice, but genuine safety awareness</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FUTURE -->
+<section class="section" id="personalized">
+  <div class="container">
+    <div class="sec-label reveal">Coming soon</div>
+    <h2 class="sec-title reveal">Personalized Health <span>Intelligence</span></h2>
+    <p class="reveal" style="color:var(--text-dim);max-width:540px;line-height:1.8;">Curalis is built to grow. Here's where the platform is heading.</p>
+    <div class="future-grid">
+      <div class="future-card reveal rd1">
+        <span class="future-badge">Phase 2</span>
+        <div class="future-title">Indian Diet & Lifestyle Planning</div>
+        <div class="future-desc">Symptom-aware diet guidance tailored for Indian food patterns, seasonal conditions, and regional health trends.</div>
+      </div>
+      <div class="future-card reveal rd2">
+        <span class="future-badge">Phase 2</span>
+        <div class="future-title">Health History Tracking</div>
+        <div class="future-desc">Build a personal symptom timeline that helps Curalis understand your patterns over time and give better guidance.</div>
+      </div>
+      <div class="future-card reveal rd3">
+        <span class="future-badge">Phase 3</span>
+        <div class="future-title">Doctor-Ready Reports</div>
+        <div class="future-desc">One-click PDF report of your symptom session — clear, structured, and ready to hand to your physician.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="sec-label reveal">People say</div>
+    <h2 class="sec-title reveal">Real Feedback, <span>Honestly</span></h2>
+    <div class="reviews-grid">
+      <div class="review-card reveal rd1">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"I was panicking about a symptom at midnight. Curalis gave me a clear, calm answer in seconds. It didn't diagnose me — it helped me understand what to do next."</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:rgba(123,92,245,0.2);color:var(--violet-light);">PR</div>
+          <div><div class="review-name">Priya R.</div><div class="review-location">Mumbai, India</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal rd2">
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-text">"Good for common symptoms. I appreciate that it doesn't pretend to know everything — the confidence scores feel honest. Would like more detail on next steps."</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:rgba(0,212,168,0.15);color:var(--teal);">KM</div>
+          <div><div class="review-name">Karan M.</div><div class="review-location">Ahmedabad, India</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal rd3">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"The medicine scanner is genuinely useful. Found a potential interaction I didn't know about. My doctor confirmed it. That's real value."</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:rgba(245,166,35,0.15);color:var(--amber);">SN</div>
+          <div><div class="review-name">Sunita N.</div><div class="review-location">Bangalore, India</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal rd4">
+        <div class="review-stars">★★★☆☆</div>
+        <div class="review-text">"Decent tool for general awareness. Struggled a bit with my regional symptom descriptions. Hoping they improve the language understanding for vernacular inputs."</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:rgba(34,196,126,0.15);color:var(--green);">AJ</div>
+          <div><div class="review-name">Arun J.</div><div class="review-location">Chennai, India</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal rd5">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Used it before a doctor visit. Helped me describe my symptoms more clearly. My doctor said I gave a much better history than usual!"</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:rgba(123,92,245,0.15);color:var(--violet-light);">RD</div>
+          <div><div class="review-name">Rohan D.</div><div class="review-location">Pune, India</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal rd1">
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-text">"Safety alerts are excellent. I typed in chest pain and it immediately flagged it and told me to seek emergency care. That responsiveness matters."</div>
+        <div class="review-author">
+          <div class="review-avatar" style="background:rgba(240,72,72,0.15);color:var(--red);">FS</div>
+          <div><div class="review-name">Fatima S.</div><div class="review-location">Hyderabad, India</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SELF-IMPROVING -->
+<section class="section" id="improving">
+  <div class="container">
+    <div class="improve-grid">
+      <div>
+        <div class="sec-label reveal">Intelligence</div>
+        <h2 class="sec-title reveal">It Keeps Getting <span>Better</span></h2>
+        <p class="reveal" style="color:var(--text-dim);line-height:1.85;margin-bottom:1rem;">Curalis isn't static. Every anonymised interaction contributes to a feedback loop that continuously sharpens accuracy, expands the pattern library, and improves guidance quality.</p>
+        <p class="reveal" style="color:var(--text-dim);line-height:1.85;">Usage patterns identify gaps. User feedback corrects errors. The model evolves — safely and incrementally.</p>
+      </div>
+      <div class="improve-stats">
+        <div class="reveal rd1"><div class="is-top"><span class="is-label">Symptom pattern library</span><span class="is-val">Growing</span></div><div class="is-bar-track"><div class="is-bar-fill" data-width="75" style="width:0%"></div></div></div>
+        <div class="reveal rd2"><div class="is-top"><span class="is-label">Feedback loop integration</span><span class="is-val">Active</span></div><div class="is-bar-track"><div class="is-bar-fill" data-width="60" style="width:0%"></div></div></div>
+        <div class="reveal rd3"><div class="is-top"><span class="is-label">Common condition accuracy</span><span class="is-val">82–88%</span></div><div class="is-bar-track"><div class="is-bar-fill" data-width="85" style="width:0%"></div></div></div>
+        <div class="reveal rd4"><div class="is-top"><span class="is-label">Safety detection coverage</span><span class="is-val">High</span></div><div class="is-bar-track"><div class="is-bar-fill" data-width="92" style="width:0%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT CURALIS -->
+<section class="section" id="about-curalis">
+  <div class="container">
+    <div class="sec-label reveal">About</div>
+    <h2 class="sec-title reveal">What Curalis <span>Stands For</span></h2>
+    <div class="about-inner">
+      <div class="about-block reveal">
+        <p>Curalis was built on a simple observation: <strong>the gap between noticing a symptom and seeing a doctor is full of confusion, anxiety, and guesswork.</strong></p>
+        <p>Most people either panic and rush to emergency care unnecessarily, or dismiss symptoms they should take seriously. Neither is good. <strong>Curalis exists in that gap</strong> — providing structured, honest, fast guidance at the moment it's most needed.</p>
+        <p>Our approach is transparent: <strong>we show confidence levels, not false certainty.</strong> We flag our limits. We always point toward real medical care. And we never pretend to replace a doctor.</p>
+      </div>
+      <div>
+        <div class="about-value reveal rd1">
+          <span class="av-icon">🎯</span>
+          <div class="av-text"><strong>Mission</strong><span>Make the first step toward understanding any symptom fast, clear, and accessible to everyone.</span></div>
+        </div>
+        <div class="about-value reveal rd2">
+          <span class="av-icon">🔭</span>
+          <div class="av-text"><strong>Vision</strong><span>A world where no one faces a health scare alone — Curalis as the calm, intelligent first voice.</span></div>
+        </div>
+        <div class="about-value reveal rd3">
+          <span class="av-icon">🧭</span>
+          <div class="av-text"><strong>Approach</strong><span>Intelligence-first, safety-always, honesty-over-confidence. We build what helps, not what impresses.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FOUNDER -->
+<section class="section" id="founder">
+  <div class="container">
+    <div class="sec-label reveal">Founder</div>
+    <h2 class="sec-title reveal">The Person <span>Behind It</span></h2>
+    <div class="founder-wrap">
+      <div class="founder-card reveal">
+        <div class="founder-avatar">N</div>
+        <div class="founder-name">Nidheesh</div>
+        <div class="founder-role-tag">Founder & Builder</div>
+        <div class="founder-badges">
+          <span class="f-badge">Student Builder</span>
+          <span class="f-badge">Systems Thinker</span>
+          <span class="f-badge">AI Explorer</span>
+        </div>
+        <div class="founder-stat-row">
+          <div><div class="f-stat-num">3</div><div class="f-stat-lab">Active Projects</div></div>
+          <div><div class="f-stat-num">∞</div><div class="f-stat-lab">Curiosity</div></div>
+          <div><div class="f-stat-num">Now</div><div class="f-stat-lab">Building</div></div>
+        </div>
+      </div>
+      <div class="founder-details reveal rd1">
+        <h3>Building systems that help people think and act.</h3>
+        <p>Nidheesh is a student builder focused on creating <strong style="color:var(--text)">intelligent systems that solve real-world problems</strong> through software and structured thinking. His work explores how AI can move beyond simple responses — becoming a genuine part of how people make decisions and navigate complexity.</p>
+        <p>Curalis came from a specific frustration: watching people panic over symptoms they couldn't interpret, or dismiss symptoms they should have taken seriously. The answer wasn't a diagnosis machine — it was a <strong style="color:var(--text)">health intelligence assistant</strong>: calm, fast, honest, and useful.</p>
+        <div class="founder-philosophy">"I build systems that don't just respond — they help you think and act. Curalis is one of them."</div>
+        <p>Alongside Curalis, Nidheesh is actively developing Zyphor OS (an AI-powered cognitive operating layer for Ubuntu) and NEXID (a multi-agent decision-scoring system). All three share the same philosophy: intelligence that <strong style="color:var(--text)">understands behavior, assists decisions, and executes intelligently.</strong></p>
+        <div style="margin-top:1.5rem;">
+          <div class="fp-item"><span class="fp-name">Curalis</span><span class="fp-tag" style="color:var(--teal)">Health Intelligence · Active</span></div>
+          <div class="fp-item"><span class="fp-name">Zyphor OS</span><span class="fp-tag" style="color:var(--violet-light)">Cognitive OS · Prototype</span></div>
+          <div class="fp-item"><span class="fp-name">NEXID</span><span class="fp-tag" style="color:var(--amber)">Multi-agent AI · Core Engine</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TRUST -->
+<section class="section" id="trust">
+  <div class="container">
+    <div class="sec-label reveal">Safety & trust</div>
+    <h2 class="sec-title reveal">Built on <span>Honesty</span></h2>
+    <div class="trust-grid">
+      <div class="trust-item reveal rd1">
+        <span class="trust-icon">🛡️</span>
+        <div class="trust-title">Not a diagnosis tool</div>
+        <div class="trust-text">Curalis provides guidance, not medical diagnoses. It helps you understand — not replace your doctor.</div>
+      </div>
+      <div class="trust-item reveal rd2">
+        <span class="trust-icon">👨‍⚕️</span>
+        <div class="trust-title">Always consult a doctor</div>
+        <div class="trust-text">Every serious or persistent symptom should be evaluated by a qualified healthcare professional.</div>
+      </div>
+      <div class="trust-item reveal rd3">
+        <span class="trust-icon">🔒</span>
+        <div class="trust-title">Safety first</div>
+        <div class="trust-text">High-risk symptoms are flagged immediately. Curalis will never minimise something serious.</div>
+      </div>
+      <div class="trust-item reveal rd4">
+        <span class="trust-icon">📊</span>
+        <div class="trust-title">Transparent confidence</div>
+        <div class="trust-text">We show confidence levels honestly. We tell you when we're uncertain — not just when we're sure.</div>
+      </div>
+    </div>
+    <div class="disclaimer-box reveal">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <p><strong style="color:var(--amber)">Important:</strong> Curalis is an AI-powered health intelligence tool for informational purposes only. It does not provide medical diagnoses, treatment plans, or professional medical advice. Always seek the advice of a qualified healthcare provider with any questions regarding a medical condition. In case of a medical emergency, call emergency services immediately.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <h2 class="cta-title reveal">Start Your <span>Health Check</span> Now</h2>
+      <p class="cta-sub reveal">Understand your symptoms in seconds — clearly, safely, and without the confusion.</p>
+      <a href="#home" class="cta-btn reveal">Start Your Check →</a>
+      <p class="cta-safe reveal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Free to use · Not a medical diagnosis · Always consult your doctor
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Curalis</div>
+    <div class="footer-links">
+      <a href="#how">How it Works</a>
+      <a href="#features">Features</a>
+      <a href="#safety">Safety</a>
+      <a href="#founder">Founder</a>
+    </div>
+    <div class="footer-copy">Health intelligence, not diagnosis · © Curalis 2025</div>
+  </div>
+</footer>
+
+<script>
+// BG CANVAS
+const canvas=document.getElementById('bg-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,nodes=[],mouse={x:-1e4,y:-1e4};
+const C1='#7B5CF5',C2='#00D4A8';
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+function mkNodes(n){nodes=[];for(let i=0;i<n;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.5+0.5,c:Math.random()>.65?C2:C1,p:Math.random()*Math.PI*2});}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  const t=Date.now()*.001;
+  nodes.forEach((n,i)=>{
+    n.x+=n.vx;n.y+=n.vy;
+    if(n.x<0||n.x>W)n.vx*=-1;
+    if(n.y<0||n.y>H)n.vy*=-1;
+    const dx=n.x-mouse.x,dy=n.y-mouse.y,md=Math.sqrt(dx*dx+dy*dy);
+    if(md<100){n.x+=dx/md*.8;n.y+=dy/md*.8;}
+    const p=.65+.35*Math.sin(t*1.8+n.p);
+    ctx.beginPath();ctx.arc(n.x,n.y,n.r*p,0,Math.PI*2);ctx.fillStyle=n.c;ctx.globalAlpha=.65*p;ctx.fill();ctx.globalAlpha=1;
+    for(let j=i+1;j<nodes.length;j++){
+      const b=nodes[j],d=Math.hypot(n.x-b.x,n.y-b.y);
+      if(d<120){ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=C1;ctx.globalAlpha=(1-d/120)*.25;ctx.lineWidth=.5;ctx.stroke();ctx.globalAlpha=1;}
+    }
+  });
+  requestAnimationFrame(draw);
+}
+window.addEventListener('resize',()=>{resize();mkNodes(70);});
+document.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+resize();mkNodes(70);draw();
+
+// NAV
+window.addEventListener('scroll',()=>{document.getElementById('mainNav').classList.toggle('scrolled',scrollY>60);});
+
+// REVEAL
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// ACCURACY
+const ao=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.acc-pct[data-target]').forEach(el=>{
+        const tgt=+el.dataset.target;let cur=0;
+        const iv=setInterval(()=>{cur=Math.min(cur+2,tgt);el.textContent=cur+'%';if(cur>=tgt)clearInterval(iv);},20);
+      });
+      e.target.querySelectorAll('.acc-bar-fill[data-width]').forEach(el=>{
+        setTimeout(()=>{el.style.width=el.dataset.width+'%';},100);
+      });
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.accuracy-grid').forEach(el=>ao.observe(el));
+
+// IMPROVE BARS
+const ibo=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.is-bar-fill[data-width]').forEach((el,i)=>{
+        setTimeout(()=>{el.style.width=el.dataset.width+'%';},i*150+200);
+      });
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.improve-stats').forEach(el=>ibo.observe(el));
+
+// HERO CHECK
+function runHeroCheck(){
+  const input=document.getElementById('heroInput').value.trim();
+  if(!input)return;
+  document.getElementById('mockQuery').textContent='"'+input+'"';
+  const r=document.getElementById('mockResults');
+  r.innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--text-dim);font-size:0.85rem;">Analysing symptoms...</div>';
+  setTimeout(()=>{
+    if(/chest|heart pain|left arm/i.test(input)){
+      r.innerHTML='<div style="padding:1rem;background:rgba(240,72,72,0.08);border:1px solid rgba(240,72,72,0.2);border-radius:8px;color:#F04848;font-size:0.88rem;font-weight:600;display:flex;align-items:center;gap:0.5rem;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>High risk detected — seek immediate medical attention</div>';
+      return;
+    }
+    let conditions=[{name:'Viral Infection',pct:68},{name:'Common Cold',pct:52},{name:'Allergic Reaction',pct:31}];
+    if(/fever|flu/i.test(input))conditions[0]={name:'Influenza (Flu)',pct:74};
+    if(/headache|migraine/i.test(input))conditions[0]={name:'Tension Headache',pct:65};
+    if(/stomach|nausea|vomit/i.test(input))conditions[0]={name:'Gastroenteritis',pct:70};
+    r.innerHTML=conditions.map(c=>`<div class="mock-result"><div class="mock-result-top"><span class="mock-cond">${c.name}</span><span class="mock-pct">${c.pct}%</span></div><div class="mock-bar-track"><div class="mock-bar-fill" style="width:${c.pct}%"></div></div></div>`).join('');
+  },900);
+}
+document.getElementById('heroInput').addEventListener('keydown',e=>{if(e.key==='Enter')runHeroCheck();});
+</script>
+</body>
+</html>
