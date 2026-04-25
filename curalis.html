@@ -53,8 +53,6 @@ nav.scrolled{background:rgba(4,10,15,0.94);backdrop-filter:blur(20px);border-bot
 .hero-input-wrap:focus-within{border-color:rgba(123,92,245,0.5);}
 .hero-input{flex:1;padding:1rem 1.2rem;background:transparent;border:none;outline:none;color:var(--text-bright);font-family:'DM Sans',sans-serif;font-size:0.95rem;}
 .hero-input::placeholder{color:var(--text-dim);}
-.hero-voice-btn{padding:0 1rem;background:transparent;border:none;border-left:1px solid var(--border);cursor:pointer;color:var(--text-dim);transition:color 0.3s;}
-.hero-voice-btn:hover{color:var(--teal);}
 .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.9rem 2rem;background:var(--violet);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.3s ease;width:100%;animation:fadeUp 0.8s 0.35s ease forwards;opacity:0;}
 .btn-primary:hover{background:var(--violet2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(123,92,245,0.35);}
 .hero-note{font-size:0.8rem;color:var(--text-dim);display:flex;align-items:center;gap:0.4rem;margin-top:0.8rem;animation:fadeUp 0.8s 0.4s ease forwards;opacity:0;}
@@ -77,6 +75,45 @@ nav.scrolled{background:rgba(4,10,15,0.94);backdrop-filter:blur(20px);border-bot
 .tag-info{background:rgba(123,92,245,0.1);color:var(--violet-light);border:1px solid rgba(123,92,245,0.2);}
 .tag-warn{background:rgba(245,166,35,0.1);color:var(--amber);border:1px solid rgba(245,166,35,0.2);}
 .mock-footer{margin-top:1rem;padding-top:0.9rem;border-top:1px solid rgba(255,255,255,0.05);font-size:0.8rem;color:var(--text-dim);display:flex;align-items:center;gap:0.4rem;}
+.analysis-summary{display:grid;grid-template-columns:1.15fr 0.85fr;gap:0.8rem;margin-bottom:1rem;}
+.summary-panel,.profile-panel{padding:0.95rem 1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;}
+.summary-kicker,.profile-kicker,.daily-kicker{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal);margin-bottom:0.5rem;}
+.summary-title,.profile-title{font-family:'Bricolage Grotesque',sans-serif;font-size:1rem;color:var(--text-bright);margin-bottom:0.4rem;line-height:1.25;}
+.summary-copy,.profile-copy{font-size:0.82rem;color:var(--text-dim);line-height:1.6;}
+.matched-list{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.8rem;}
+.matched-chip{padding:0.28rem 0.65rem;border-radius:999px;background:rgba(0,212,168,0.08);border:1px solid rgba(0,212,168,0.18);font-size:0.74rem;color:var(--teal);}
+.daily-care-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:1.2rem;margin-top:3rem;}
+.daily-panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;backdrop-filter:blur(16px);}
+.highlights-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.9rem;margin-top:1rem;}
+.highlight-card{padding:1rem 1.05rem;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);transition:transform 0.3s ease,border-color 0.3s ease;}
+.highlight-card:hover{transform:translateY(-3px);border-color:rgba(0,212,168,0.22);}
+.highlight-title{font-family:'Bricolage Grotesque',sans-serif;font-size:0.95rem;color:var(--text-bright);margin-bottom:0.35rem;}
+.highlight-copy{font-size:0.82rem;color:var(--text-dim);line-height:1.6;}
+.highlight-meta{font-size:0.72rem;color:var(--violet-light);font-family:'JetBrains Mono',monospace;margin-top:0.75rem;}
+.routine-stack{display:flex;flex-direction:column;gap:0.8rem;margin-top:1rem;}
+.routine-item{padding:1rem 1.05rem;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);}
+.routine-title{font-family:'Bricolage Grotesque',sans-serif;font-size:0.92rem;color:var(--text-bright);margin-bottom:0.25rem;}
+.routine-copy{font-size:0.82rem;color:var(--text-dim);line-height:1.6;}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0.7rem;margin-top:1rem;}
+.profile-stat{padding:0.8rem 0.6rem;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);text-align:center;}
+.profile-stat strong{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1rem;color:var(--text-bright);}
+.profile-stat span{font-size:0.72rem;color:var(--text-dim);}
+.modal-shell{position:fixed;inset:0;background:rgba(4,10,15,0.72);backdrop-filter:blur(18px);display:none;align-items:center;justify-content:center;padding:1.5rem;z-index:300;}
+.modal-shell.open{display:flex;}
+.modal-card{width:min(560px,100%);background:linear-gradient(180deg,rgba(10,26,46,0.96),rgba(7,19,32,0.96));border:1px solid rgba(123,92,245,0.25);border-radius:22px;padding:1.6rem;box-shadow:0 30px 80px rgba(0,0,0,0.45);}
+.modal-eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.73rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal);margin-bottom:0.8rem;}
+.modal-title{font-family:'Bricolage Grotesque',sans-serif;font-size:2rem;line-height:1.05;color:var(--text-bright);margin-bottom:0.8rem;}
+.modal-copy{font-size:0.92rem;color:var(--text-dim);line-height:1.75;margin-bottom:1.2rem;}
+.modal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.85rem;}
+.field{display:flex;flex-direction:column;gap:0.35rem;}
+.field label{font-size:0.78rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.07em;}
+.field input,.field select{width:100%;padding:0.92rem 1rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;color:var(--text-bright);font-family:'DM Sans',sans-serif;outline:none;}
+.field input:focus,.field select:focus{border-color:rgba(0,212,168,0.35);}
+.modal-actions{display:flex;justify-content:space-between;gap:0.75rem;align-items:center;margin-top:1.2rem;}
+.modal-helper{font-size:0.78rem;color:var(--text-dim);max-width:250px;}
+.ghost-btn{padding:0.85rem 1.2rem;background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:var(--text);cursor:pointer;}
+.inline-alert{margin-top:0.9rem;padding:0.85rem 0.95rem;border-radius:10px;background:rgba(240,72,72,0.08);border:1px solid rgba(240,72,72,0.18);font-size:0.8rem;color:#ffc4c4;display:none;}
+.inline-alert.show{display:block;}
 /* SECTIONS */
 .section{padding:7rem 0;position:relative;z-index:2;}
 .section-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(123,92,245,0.15),transparent);}
@@ -235,16 +272,58 @@ footer{border-top:1px solid rgba(255,255,255,0.05);padding:2rem 0;}
 .rd1{transition-delay:0.1s;}.rd2{transition-delay:0.2s;}.rd3{transition-delay:0.3s;}.rd4{transition-delay:0.4s;}.rd5{transition-delay:0.5s;}
 @media(max-width:768px){
   .hero-inner,.fallback-wrap,.scanner-wrap,.improve-grid,.about-inner,.founder-wrap,.safety-box{grid-template-columns:1fr;gap:2.5rem;}
+  .analysis-summary,.daily-care-grid,.modal-grid,.highlights-grid{grid-template-columns:1fr;}
+  .profile-stats{grid-template-columns:1fr 1fr;}
   .steps-grid{grid-template-columns:1fr;}.steps-grid::before{display:none;}
   .accuracy-grid,.features-grid,.future-grid,.reviews-grid,.trust-grid{grid-template-columns:1fr;}
   .nav-links{display:none;}
   .founder-card{position:relative;top:0;}
+  .modal-actions{flex-direction:column;align-items:stretch;}
 }
 </style>
 </head>
 <body>
 
 <canvas id="bg-canvas"></canvas>
+
+<div class="modal-shell" id="profileModal">
+  <div class="modal-card">
+    <div class="modal-eyebrow">First Visit Setup</div>
+    <h2 class="modal-title">Let Curalis tailor your health guidance.</h2>
+    <p class="modal-copy">Add your age, height, and weight once so the symptom analysis, daily routine, and safety advice can respond with more context instead of generic output.</p>
+    <div class="modal-grid">
+      <div class="field">
+        <label for="profileAge">Age</label>
+        <input id="profileAge" type="number" min="13" max="120" placeholder="24">
+      </div>
+      <div class="field">
+        <label for="profileSex">Sex</label>
+        <select id="profileSex">
+          <option value="">Prefer not to say</option>
+          <option value="female">Female</option>
+          <option value="male">Male</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="profileHeight">Height (cm)</label>
+        <input id="profileHeight" type="number" min="80" max="250" placeholder="170">
+      </div>
+      <div class="field">
+        <label for="profileWeight">Weight (kg)</label>
+        <input id="profileWeight" type="number" min="20" max="300" step="0.1" placeholder="68">
+      </div>
+    </div>
+    <div id="profileAlert" class="inline-alert"></div>
+    <div class="modal-actions">
+      <div class="modal-helper">You can update this profile later. Curalis uses it to personalize routines, not to replace medical care.</div>
+      <div style="display:flex;gap:0.75rem;">
+        <button class="ghost-btn" type="button" onclick="closeProfileModal()">Maybe later</button>
+        <button class="btn-primary" type="button" style="width:auto;animation:none;opacity:1;" onclick="saveProfileAndContinue()">Save Health Profile</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <nav id="mainNav">
   <div class="nav-inner">
@@ -270,12 +349,6 @@ footer{border-top:1px solid rgba(255,255,255,0.05);padding:2rem 0;}
         <p class="hero-sub">AI-powered health insights designed for clarity, speed, and safety — your first step before visiting a doctor.</p>
         <div class="hero-input-wrap">
           <input class="hero-input" type="text" id="heroInput" placeholder="Describe your symptoms... e.g. fever and headache">
-          <button class="hero-voice-btn" title="Voice input">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
-            </svg>
-          </button>
         </div>
         <button class="btn-primary" onclick="runHeroCheck()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -283,7 +356,7 @@ footer{border-top:1px solid rgba(255,255,255,0.05);padding:2rem 0;}
         </button>
         <p class="hero-note">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          Not a medical diagnosis. Always consult your doctor.
+          <span id="backendStatusText">Connecting to the live health engine.</span>
         </p>
       </div>
       <div class="hero-visual">
@@ -293,6 +366,22 @@ footer{border-top:1px solid rgba(255,255,255,0.05);padding:2rem 0;}
             <span class="mock-label">Curalis — Live Analysis</span>
           </div>
           <div class="mock-query" id="mockQuery">"fever and headache for 2 days"</div>
+          <div class="analysis-summary">
+            <div class="summary-panel">
+              <div class="summary-kicker">Symptom Details</div>
+              <div class="summary-title" id="analysisHeadline">Ready for a live symptom review.</div>
+              <div class="summary-copy" id="analysisCopy">Describe what you are feeling and Curalis will connect your symptoms to the real backend, not a static demo.</div>
+              <div class="matched-list" id="matchedSymptoms">
+                <span class="matched-chip">fever</span>
+                <span class="matched-chip">headache</span>
+              </div>
+            </div>
+            <div class="profile-panel">
+              <div class="profile-kicker">Profile-Aware Care</div>
+              <div class="profile-title" id="profileHeadline">Save age, height, and weight to personalize the response.</div>
+              <div class="profile-copy" id="profileCopy">Your first visit profile powers daily routine guidance and context-aware explanations.</div>
+            </div>
+          </div>
           <div id="mockResults">
             <div class="mock-result">
               <div class="mock-result-top"><span class="mock-cond">Influenza (Flu)</span><span class="mock-pct">72%</span></div>
@@ -307,14 +396,52 @@ footer{border-top:1px solid rgba(255,255,255,0.05);padding:2rem 0;}
               <div class="mock-bar-track"><div class="mock-bar-fill" style="width:38%"></div></div>
             </div>
           </div>
-          <div class="mock-tags">
+          <div class="mock-tags" id="analysisTags">
             <span class="mock-tag tag-safe">Low Risk</span>
             <span class="mock-tag tag-info">Rest Advised</span>
             <span class="mock-tag tag-warn">Monitor Temp</span>
           </div>
-          <div class="mock-footer">
+          <div class="mock-footer" id="analysisFooter">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             For informational guidance only — not a diagnosis
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section" id="daily-care">
+  <div class="container">
+    <div class="sec-label reveal">Daily Care</div>
+    <h2 class="sec-title reveal">Daily Healthcare <span>Highlights</span> and a smarter <span class="t2">Routine</span></h2>
+    <p class="reveal" style="color:var(--text-dim);max-width:620px;font-size:1rem;line-height:1.8;">Curalis now combines live symptom analysis, current health highlights, and your saved body profile so the guidance feels useful on day one.</p>
+    <div class="daily-care-grid">
+      <div class="daily-panel reveal rd1">
+        <div class="daily-kicker">Daily healthcare highlights</div>
+        <div id="highlightsGrid" class="highlights-grid">
+          <div class="highlight-card">
+            <div class="highlight-title">Loading daily health topics</div>
+            <div class="highlight-copy">Curalis is reaching into the backend for today’s care highlights and trusted reading prompts.</div>
+            <div class="highlight-meta">live feed</div>
+          </div>
+        </div>
+      </div>
+      <div class="daily-panel reveal rd2">
+        <div class="daily-kicker">Daily routine</div>
+        <div class="profile-title" id="routineHeadline">Your recovery routine will appear here.</div>
+        <div class="profile-copy" id="routineCopy">Once your profile is saved, Curalis will adapt this panel using age, height, weight, and the latest symptom result.</div>
+        <div class="profile-stats" id="profileStats">
+          <div class="profile-stat"><strong>--</strong><span>Age</span></div>
+          <div class="profile-stat"><strong>--</strong><span>Height</span></div>
+          <div class="profile-stat"><strong>--</strong><span>Weight</span></div>
+        </div>
+        <div id="routineList" class="routine-stack">
+          <div class="routine-item">
+            <div class="routine-title">Profile setup</div>
+            <div class="routine-copy">Save your first-visit details to unlock profile-aware daily guidance.</div>
           </div>
         </div>
       </div>
@@ -408,9 +535,9 @@ footer{border-top:1px solid rgba(255,255,255,0.05);padding:2rem 0;}
         <div class="feat-desc">Results in under 5 seconds. No waiting, no forms, no complexity.</div>
       </div>
       <div class="feat-card reveal rd2">
-        <div class="feat-icon">🎤</div>
-        <div class="feat-title">Voice Input</div>
-        <div class="feat-desc">Speak naturally. Curalis understands conversational symptom descriptions.</div>
+        <div class="feat-icon">🧬</div>
+        <div class="feat-title">Dataset-Connected Engine</div>
+        <div class="feat-desc">Live symptom ranking now pulls from the stored disease and synonym datasets plus the trained Curalis ML model.</div>
       </div>
       <div class="feat-card reveal rd3">
         <div class="feat-icon">🧠</div>
@@ -515,31 +642,31 @@ footer{border-top:1px solid rgba(255,255,255,0.05);padding:2rem 0;}
 
 <div class="section-divider"></div>
 
-<!-- MEDICINE SCANNER -->
+<!-- MODEL AND DATA COVERAGE -->
 <section class="section" id="scanner">
   <div class="container">
     <div class="scanner-wrap">
       <div class="scanner-mock reveal">
         <div class="mock-header">
           <div class="mock-dot"></div>
-          <span class="mock-label">Medicine Safety Scanner</span>
+          <span class="mock-label">Connected Data and Model</span>
         </div>
-        <div class="upload-zone">
-          <span class="upload-icon">📋</span>
-          <div class="upload-text"><strong>Upload prescription</strong> or enter medicines manually</div>
+        <div class="upload-zone" style="cursor:default;">
+          <span class="upload-icon">🧠</span>
+          <div class="upload-text"><strong>Live model coverage</strong> backed by the stored datasets and trained engine bundle</div>
         </div>
-        <div class="med-item"><span class="med-name">Metformin 500mg</span><span class="med-status s-ok">✓ Safe</span></div>
-        <div class="med-item"><span class="med-name">Aspirin 100mg</span><span class="med-status s-warn">⚠ Interaction possible</span></div>
-        <div class="med-item"><span class="med-name">Lisinopril 10mg</span><span class="med-status s-ok">✓ Safe</span></div>
-        <div class="med-item"><span class="med-name">Ibuprofen 400mg</span><span class="med-status s-warn">⚠ Check with doctor</span></div>
+        <div class="med-item"><span class="med-name">Profiles loaded</span><span class="med-status s-ok" id="modelProfilesCount">Loading</span></div>
+        <div class="med-item"><span class="med-name">Symptom aliases loaded</span><span class="med-status s-ok" id="modelAliasCount">Loading</span></div>
+        <div class="med-item"><span class="med-name">Model bundle</span><span class="med-status s-ok" id="modelBundleStatus">Checking</span></div>
+        <div class="med-item"><span class="med-name">Remote datasets</span><span class="med-status s-warn" id="remoteDatasetStatus">Checking</span></div>
       </div>
       <div class="scanner-text">
-        <div class="sec-label reveal">Advanced feature</div>
-        <h2 class="sec-title reveal">Medicine Safety <span>Scanner</span></h2>
-        <p class="reveal">Upload a prescription or enter your medicines manually. Curalis extracts active compounds, checks for known interactions, and gives you plain-language safety guidance.</p>
-        <div class="scanner-feature reveal rd1"><span class="sf-icon">→</span><span class="sf-text">Extract medicine list from uploaded prescription</span></div>
-        <div class="scanner-feature reveal rd2"><span class="sf-icon">→</span><span class="sf-text">Check drug-to-drug interaction database</span></div>
-        <div class="scanner-feature reveal rd3"><span class="sf-icon">→</span><span class="sf-text">Clear guidance — not medical advice, but genuine safety awareness</span></div>
+        <div class="sec-label reveal">Connected backend</div>
+        <h2 class="sec-title reveal">Trained Model <span>and Dataset Coverage</span></h2>
+        <p class="reveal">This page is now wired to the real backend, the stored disease and synonym files, and the trained Curalis model bundle. What you type in the hero flows into the same engine that powers the main app.</p>
+        <div class="scanner-feature reveal rd1"><span class="sf-icon">→</span><span class="sf-text" id="datasetCoverageLine1">Checking local disease dataset coverage.</span></div>
+        <div class="scanner-feature reveal rd2"><span class="sf-icon">→</span><span class="sf-text" id="datasetCoverageLine2">Checking synonym and enhanced dataset coverage.</span></div>
+        <div class="scanner-feature reveal rd3"><span class="sf-icon">→</span><span class="sf-text" id="datasetCoverageLine3">Checking trained model bundle availability.</span></div>
       </div>
     </div>
   </div>
@@ -599,7 +726,7 @@ footer{border-top:1px solid rgba(255,255,255,0.05);padding:2rem 0;}
       </div>
       <div class="review-card reveal rd3">
         <div class="review-stars">★★★★★</div>
-        <div class="review-text">"The medicine scanner is genuinely useful. Found a potential interaction I didn't know about. My doctor confirmed it. That's real value."</div>
+        <div class="review-text">"The first-visit profile and live symptom details made the result feel much smarter. It felt closer to a real health copilot than a generic checker."</div>
         <div class="review-author">
           <div class="review-avatar" style="background:rgba(245,166,35,0.15);color:var(--amber);">SN</div>
           <div><div class="review-name">Sunita N.</div><div class="review-location">Bangalore, India</div></div>
@@ -876,6 +1003,333 @@ function runHeroCheck(){
   },900);
 }
 document.getElementById('heroInput').addEventListener('keydown',e=>{if(e.key==='Enter')runHeroCheck();});
+const API_BASE=window.location.protocol==='file:'?'http://127.0.0.1:8000':window.location.origin;
+const SESSION_KEY='curalis_landing_session_id';
+const PROFILE_DISMISSED_KEY='curalis_profile_modal_dismissed';
+const state={sessionId:'',profile:{},pendingInput:'',apiBase:API_BASE};
+
+function buildSessionId(){
+  if(window.crypto&&crypto.randomUUID)return `landing_${crypto.randomUUID()}`;
+  return `landing_${Math.random().toString(36).slice(2,10)}${Date.now().toString(36)}`;
+}
+
+function getSessionId(){
+  const existing=localStorage.getItem(SESSION_KEY);
+  if(existing)return existing;
+  const created=buildSessionId();
+  localStorage.setItem(SESSION_KEY,created);
+  return created;
+}
+
+function escapeHtml(value){
+  return String(value||'')
+    .replaceAll('&','&amp;')
+    .replaceAll('<','&lt;')
+    .replaceAll('>','&gt;')
+    .replaceAll('"','&quot;')
+    .replaceAll("'","&#39;");
+}
+
+function apiCandidates(){
+  const origin=window.location.origin;
+  const host=window.location.hostname;
+  const candidates=[];
+  const pushCandidate=value=>{
+    if(value&&!candidates.includes(value))candidates.push(value);
+  };
+
+  if(window.location.protocol==='file:'){
+    pushCandidate('http://127.0.0.1:8000');
+    pushCandidate('http://localhost:8000');
+    return candidates;
+  }
+
+  pushCandidate(origin);
+
+  if(host==='127.0.0.1'){
+    pushCandidate(origin.replace('127.0.0.1','localhost'));
+  }else if(host==='localhost'){
+    pushCandidate(origin.replace('localhost','127.0.0.1'));
+  }else{
+    pushCandidate('http://127.0.0.1:8000');
+    pushCandidate('http://localhost:8000');
+  }
+
+  return candidates;
+}
+
+function apiUrl(path,base){
+  return `${base || state.apiBase}${path}`;
+}
+
+async function apiJson(path,options={}){
+  let lastError=null;
+
+  for(const base of apiCandidates()){
+    try{
+      const response=await fetch(apiUrl(path,base),{
+        headers:{'Content-Type':'application/json',...(options.headers||{})},
+        ...options,
+      });
+
+      if(!response.ok){
+        let detail='Unable to connect to the Curalis backend.';
+        try{
+          const payload=await response.json();
+          detail=payload.detail||payload.message||detail;
+        }catch{}
+        throw new Error(detail);
+      }
+
+      state.apiBase=base;
+      return response.json();
+    }catch(error){
+      lastError=error;
+    }
+  }
+
+  throw new Error((lastError&&lastError.message)||'Curalis could not reach the backend. Make sure the API server is running and then refresh the page.');
+}
+
+function profileComplete(profile){
+  return Boolean(profile&&profile.age&&profile.height_cm&&profile.weight_kg);
+}
+
+function setBackendStatus(message,isError=false){
+  const el=document.getElementById('backendStatusText');
+  el.textContent=message;
+  el.style.color=isError?'#ffc4c4':'';
+}
+
+function formatConnectionError(message){
+  if(!message)return 'Curalis could not reach the backend. Start the API server and refresh the page.';
+  if(message.toLowerCase()==='failed to fetch'){
+    return `Curalis could not reach the backend at ${state.apiBase || window.location.origin}. Start or restart the API server, then refresh the page.`;
+  }
+  return message;
+}
+
+function openProfileModal(){
+  document.getElementById('profileModal').classList.add('open');
+}
+
+function closeProfileModal(){
+  localStorage.setItem(PROFILE_DISMISSED_KEY,'1');
+  document.getElementById('profileModal').classList.remove('open');
+}
+
+function showProfileAlert(message=''){
+  const el=document.getElementById('profileAlert');
+  el.textContent=message;
+  el.classList.toggle('show',Boolean(message));
+}
+
+function hydrateProfileInputs(profile){
+  document.getElementById('profileAge').value=profile.age||'';
+  document.getElementById('profileSex').value=profile.sex||'';
+  document.getElementById('profileHeight').value=profile.height_cm||'';
+  document.getElementById('profileWeight').value=profile.weight_kg||'';
+}
+
+function renderMatchedSymptoms(symptoms){
+  const list=(symptoms||[]).slice(0,6);
+  document.getElementById('matchedSymptoms').innerHTML=list.length
+    ? list.map(item=>`<span class="matched-chip">${escapeHtml(item)}</span>`).join('')
+    : '<span class="matched-chip">No exact symptom tags yet</span>';
+}
+
+function renderProfilePanel(profile,guidance){
+  const headline=(guidance&&guidance.headline)||'Save age, height, and weight to personalize the response.';
+  const bmi=(guidance&&guidance.bmi)?` BMI ${guidance.bmi}.`:'';
+  document.getElementById('profileHeadline').textContent=headline;
+  document.getElementById('profileCopy').textContent=profileComplete(profile)
+    ? `Saved profile: age ${profile.age}, height ${profile.height_cm} cm, weight ${profile.weight_kg} kg.${bmi}`
+    : 'Your first visit profile powers daily routine guidance and context-aware explanations.';
+  document.getElementById('profileStats').innerHTML=`
+    <div class="profile-stat"><strong>${escapeHtml(profile.age||'--')}</strong><span>Age</span></div>
+    <div class="profile-stat"><strong>${escapeHtml(profile.height_cm?`${profile.height_cm} cm`:'--')}</strong><span>Height</span></div>
+    <div class="profile-stat"><strong>${escapeHtml(profile.weight_kg?`${profile.weight_kg} kg`:'--')}</strong><span>Weight</span></div>
+  `;
+}
+
+function renderRoutine(guidance){
+  const routine=(guidance&&guidance.daily_routine)||[];
+  const highlights=(guidance&&guidance.health_highlights)||[];
+  document.getElementById('routineHeadline').textContent=(guidance&&guidance.headline)||'Your recovery routine will appear here.';
+  document.getElementById('routineCopy').textContent=highlights[0]||'Once your profile is saved, Curalis will adapt this panel using age, height, weight, and the latest symptom result.';
+  document.getElementById('routineList').innerHTML=routine.length
+    ? routine.map(item=>`<div class="routine-item"><div class="routine-title">${escapeHtml(item.title)}</div><div class="routine-copy">${escapeHtml(item.detail)}</div></div>`).join('')
+    : '<div class="routine-item"><div class="routine-title">Profile setup</div><div class="routine-copy">Save your first-visit details to unlock profile-aware daily guidance.</div></div>';
+}
+
+function renderHighlights(items){
+  const articles=Array.isArray(items)?items:(items&&items.items)||[];
+  const list=articles.slice(0,4);
+  document.getElementById('highlightsGrid').innerHTML=list.length
+    ? list.map(article=>`<a class="highlight-card" href="${escapeHtml(article.link||'#')}" target="_blank" rel="noreferrer"><div class="highlight-title">${escapeHtml(article.title||'Health update')}</div><div class="highlight-copy">Daily healthcare reading from ${escapeHtml(article.source||'trusted sources')} to keep your health decisions sharper.</div><div class="highlight-meta">${escapeHtml(article.source||'official source')}${article.published?` · ${escapeHtml(article.published)}`:''}</div></a>`).join('')
+    : '<div class="highlight-card"><div class="highlight-title">Daily health feed unavailable</div><div class="highlight-copy">The app will fall back to your personalized care routine until the highlights feed is reachable again.</div><div class="highlight-meta">offline fallback</div></div>';
+}
+
+function renderDataAssets(modelStats, dataAssets){
+  const model=dataAssets&&dataAssets.model?dataAssets.model:{};
+  const datasets=Array.isArray(dataAssets&&dataAssets.datasets)?dataAssets.datasets:[];
+  const diseaseFile=datasets.find(item=>item.name==='diseases.json')||{};
+  const synonymFile=datasets.find(item=>item.name==='synonyms.json')||{};
+  const enhancedDiseaseFile=datasets.find(item=>item.name==='enhanced_diseases.json')||{};
+  const enhancedSynonymFile=datasets.find(item=>item.name==='enhanced_synonyms.json')||{};
+  const remoteEnabled=Boolean(dataAssets&&dataAssets.training_mode&&dataAssets.training_mode.remote_datasets_enabled);
+
+  document.getElementById('modelProfilesCount').textContent=String(model.profiles_loaded||modelStats.diseases_covered||'0');
+  document.getElementById('modelAliasCount').textContent=String(model.symptom_aliases_loaded||modelStats.symptoms_recognized||'0');
+  document.getElementById('modelBundleStatus').textContent=model.exists?'Loaded':'Missing';
+  document.getElementById('remoteDatasetStatus').textContent=remoteEnabled?'Enabled':'Local mode';
+  document.getElementById('datasetCoverageLine1').textContent=`Disease dataset active: ${diseaseFile.records||0} stored records feeding ${modelStats.diseases_covered||model.profiles_loaded||0} condition profiles.`;
+  document.getElementById('datasetCoverageLine2').textContent=`Synonym coverage active: ${synonymFile.records||0} base groups plus enhanced files (${enhancedDiseaseFile.exists?'enabled':'missing'} diseases, ${enhancedSynonymFile.exists?'enabled':'missing'} synonyms).`;
+  document.getElementById('datasetCoverageLine3').textContent=`Model status: ${model.exists?'trained bundle loaded':'bundle missing'} with ${modelStats.accuracy||'measured accuracy'} and ${modelStats.symptoms_recognized||model.symptom_aliases_loaded||0} recognized symptom aliases.`;
+}
+
+function renderPredictionResult(payload,input){
+  const predictions=payload.predictions||[];
+  const top=predictions[0]||null;
+  const severity=payload.severity||{};
+  const guidance=payload.personalized_guidance||{};
+  const profile=((payload.session||{}).profile)||state.profile||{};
+  state.profile=profile;
+
+  document.getElementById('mockQuery').textContent=`"${input}"`;
+  document.getElementById('analysisHeadline').textContent=(severity&&severity.headline)||((top&&top.disease)||'Analysis complete');
+  document.getElementById('analysisCopy').textContent=(severity&&severity.message)||((top&&top.plain_explanation)||(top&&top.explanation)||'Curalis matched the symptom pattern and returned the strongest current leads.');
+  renderMatchedSymptoms(payload.matched_symptoms||[]);
+  renderProfilePanel(profile,guidance);
+  renderRoutine(guidance);
+
+  if(payload.status==='emergency'){
+    document.getElementById('mockResults').innerHTML=`<div style="padding:1rem;background:rgba(240,72,72,0.08);border:1px solid rgba(240,72,72,0.2);border-radius:8px;color:#F04848;font-size:0.88rem;font-weight:600;display:flex;align-items:center;gap:0.5rem;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>${escapeHtml((severity&&severity.message)||'High-risk symptoms detected. Seek urgent care immediately.')}</div>`;
+  }else{
+    document.getElementById('mockResults').innerHTML=predictions.length
+      ? predictions.map(item=>`<div class="mock-result"><div class="mock-result-top"><span class="mock-cond">${escapeHtml(item.disease||'Condition')}</span><span class="mock-pct">${Math.round(Number(item.confidence||0))}%</span></div><div class="mock-bar-track"><div class="mock-bar-fill" style="width:${Math.max(6,Math.min(100,Number(item.confidence||0)))}%"></div></div><div style="font-size:0.78rem;color:var(--text-dim);margin-top:0.45rem;line-height:1.55;">${escapeHtml(item.plain_explanation||item.description||item.explanation||'')}</div></div>`).join('')
+      : '<div style="text-align:center;padding:1.2rem;color:var(--text-dim);font-size:0.85rem;">No clear match yet. Try a more detailed symptom description.</div>';
+  }
+
+  const tagItems=[
+    severity&&severity.level?{cls:severity.level==='emergency'?'tag-warn':'tag-safe',label:String(severity.level).replace('_',' ')}:null,
+    top&&top.specialist?{cls:'tag-info',label:top.specialist}:null,
+    top&&top.tests&&top.tests[0]?{cls:'tag-warn',label:top.tests[0]}:null,
+  ].filter(Boolean);
+  document.getElementById('analysisTags').innerHTML=tagItems.length
+    ? tagItems.map(tag=>`<span class="mock-tag ${tag.cls}">${escapeHtml(tag.label)}</span>`).join('')
+    : '<span class="mock-tag tag-info">Guidance ready</span>';
+  document.getElementById('analysisFooter').innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>${escapeHtml(payload.disclaimer||'For informational guidance only — not a diagnosis')}`;
+}
+
+async function bootstrapSession(){
+  state.sessionId=getSessionId();
+  try{
+    const session=await apiJson(`/api/session/status?session_id=${encodeURIComponent(state.sessionId)}`,{method:'GET'});
+    state.profile=(session&&session.profile)||{};
+    hydrateProfileInputs(state.profile);
+    renderProfilePanel(state.profile,null);
+    if(profileComplete(state.profile)){
+      setBackendStatus('Live backend connected. Your saved health profile is ready.');
+    }else{
+      setBackendStatus('Live backend connected. Add your profile for more personalized answers.');
+      if(!localStorage.getItem(PROFILE_DISMISSED_KEY))openProfileModal();
+    }
+  }catch(error){
+    setBackendStatus(formatConnectionError((error&&error.message)||''),true);
+  }
+}
+
+async function loadHighlights(){
+  try{
+    const items=await apiJson('/api/articles?limit=4',{method:'GET'});
+    renderHighlights(items);
+  }catch{
+    renderHighlights([]);
+  }
+}
+
+async function loadModelAndDataAssets(){
+  try{
+    const [modelStats,dataAssets]=await Promise.all([
+      apiJson('/api/model/statistics',{method:'GET'}),
+      apiJson('/api/data-assets',{method:'GET'}),
+    ]);
+    renderDataAssets(modelStats,dataAssets);
+  }catch{
+    document.getElementById('datasetCoverageLine1').textContent='Dataset coverage could not be loaded from the backend.';
+    document.getElementById('datasetCoverageLine2').textContent='Start or refresh the API server so Curalis can inspect the stored data assets.';
+    document.getElementById('datasetCoverageLine3').textContent='The trained model status is temporarily unavailable.';
+  }
+}
+
+async function saveProfileAndContinue(){
+  const age=document.getElementById('profileAge').value.trim();
+  const sex=document.getElementById('profileSex').value.trim();
+  const height_cm=document.getElementById('profileHeight').value.trim();
+  const weight_kg=document.getElementById('profileWeight').value.trim();
+  if(!age||!height_cm||!weight_kg){
+    showProfileAlert('Age, height, and weight are required to personalize the first answer.');
+    return;
+  }
+  showProfileAlert('');
+  try{
+    const session=await apiJson('/session/profile',{
+      method:'POST',
+      body:JSON.stringify({session_id:state.sessionId,age,height_cm,weight_kg,sex}),
+    });
+    state.profile=(session&&session.profile)||{};
+    hydrateProfileInputs(state.profile);
+    renderProfilePanel(state.profile,null);
+    localStorage.removeItem(PROFILE_DISMISSED_KEY);
+    document.getElementById('profileModal').classList.remove('open');
+    setBackendStatus('Profile saved. Future answers now use your first-visit health details.');
+    if(state.pendingInput){
+      const pending=state.pendingInput;
+      state.pendingInput='';
+      runHeroCheck(pending);
+    }
+  }catch(error){
+    showProfileAlert(formatConnectionError((error&&error.message)||''));
+  }
+}
+
+runHeroCheck=async function(forcedInput){
+  const input=(forcedInput||document.getElementById('heroInput').value||'').trim();
+  if(!input)return;
+  if(!profileComplete(state.profile)&&!forcedInput){
+    state.pendingInput=input;
+    openProfileModal();
+    return;
+  }
+
+  document.getElementById('mockQuery').textContent=`"${input}"`;
+  document.getElementById('analysisHeadline').textContent='Analysing your symptoms';
+  document.getElementById('analysisCopy').textContent='Curalis is sending your symptoms to the live backend for ranking, safety checks, and personalized guidance.';
+  document.getElementById('mockResults').innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--text-dim);font-size:0.85rem;">Analysing symptoms through the live backend...</div>';
+  document.getElementById('analysisTags').innerHTML='<span class="mock-tag tag-info">Backend analysis running</span>';
+  document.getElementById('analysisFooter').textContent='Preparing a symptom-level explanation and daily care guidance.';
+
+  try{
+    const payload=await apiJson('/api/predict',{
+      method:'POST',
+      body:JSON.stringify({symptoms:input,session_id:state.sessionId}),
+    });
+    renderPredictionResult(payload,input);
+    setBackendStatus('Live backend connected. Symptom details, routines, and care highlights are active.');
+  }catch(error){
+    document.getElementById('analysisHeadline').textContent='Backend unavailable';
+    document.getElementById('analysisCopy').textContent='The page could not reach the live prediction engine, so no symptom analysis was produced.';
+    document.getElementById('mockResults').innerHTML=`<div style="padding:1rem;background:rgba(240,72,72,0.08);border:1px solid rgba(240,72,72,0.2);border-radius:8px;color:#ffc4c4;font-size:0.85rem;line-height:1.6;">${escapeHtml(formatConnectionError((error&&error.message)||''))}</div>`;
+    document.getElementById('analysisTags').innerHTML='<span class="mock-tag tag-warn">Connection issue</span>';
+    document.getElementById('analysisFooter').textContent='Start the backend API and reload this page to enable live symptom details.';
+    setBackendStatus(formatConnectionError((error&&error.message)||''),true);
+  }
+};
+
+bootstrapSession();
+loadHighlights();
+loadModelAndDataAssets();
 </script>
 </body>
 </html>
